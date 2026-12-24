@@ -567,37 +567,38 @@ function initThreeGallery() {
 
   // Sculptural museum plinth rising subtly at rotunda core
   const plinthMat = new THREE.MeshStandardMaterial({ color: 0x191918, roughness: 0.65, metalness: 0.18 });
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.88, 32), plinthMat);
-  plinth.position.y = 0.94;
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.34, 32), plinthMat);
+  plinth.position.y = 0.67;
   scene.add(plinth);
 
   const sculptureGroup = new THREE.Group();
-  sculptureGroup.position.y = 2.08;
+  sculptureGroup.position.y = 1.18;
+  sculptureGroup.scale.setScalar(0.58);
   const knotMat = new THREE.MeshStandardMaterial({
-    color: 0x3a5cff, roughness: 0.22, metalness: 0.78,
-    emissive: 0x12227a, emissiveIntensity: 0.45,
+    color: 0x3a5cff, roughness: 0.2, metalness: 0.78,
+    emissive: 0x1b34b0, emissiveIntensity: 0.6,
   });
   const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.42, 0.11, 128, 18, 2, 3), knotMat);
   sculptureGroup.add(knot);
-  const cageMat = new THREE.MeshBasicMaterial({ color: 0xecece8, wireframe: true, transparent: true, opacity: 0.26 });
+  const cageMat = new THREE.MeshBasicMaterial({ color: 0xecece8, wireframe: true, transparent: true, opacity: 0.36 });
   const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(0.84, 1), cageMat);
   sculptureGroup.add(cage);
   scene.add(sculptureGroup);
 
-  // Volumetric Skylight Dust Motes (220 gentle drifting particles)
-  const moteCount = 220;
+  // Volumetric Skylight Dust Motes (260 gentle drifting particles throughout rotunda)
+  const moteCount = 260;
   const motePos = new Float32Array(moteCount * 3);
   for (let i = 0; i < moteCount; i++) {
-    const r = Math.sqrt(Math.random()) * 6.8;
+    const r = 1.5 + Math.sqrt(Math.random()) * 10.2;
     const th = Math.random() * Math.PI * 2;
     motePos[i * 3] = Math.cos(th) * r;
-    motePos[i * 3 + 1] = 0.5 + Math.random() * (H + 0.3);
+    motePos[i * 3 + 1] = 0.5 + Math.random() * (H - 0.3);
     motePos[i * 3 + 2] = Math.sin(th) * r;
   }
   const moteGeo = new THREE.BufferGeometry();
   moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
   const moteMat = new THREE.PointsMaterial({
-    color: 0xffe9c4, size: 0.055, transparent: true, opacity: 0.46, depthWrite: false,
+    color: 0xffe9c4, size: 0.08, transparent: true, opacity: 0.6, depthWrite: false,
   });
   const motes = new THREE.Points(moteGeo, moteMat);
   scene.add(motes);
@@ -802,13 +803,13 @@ function initThreeGallery() {
     const t = clock.getElapsedTime();
     const vel = targetAngle - currentAngle;
     currentAngle += vel * 0.085;
-    const camR = 3.2;
-    camera.position.set(-Math.sin(currentAngle) * camR, 1.78 + Math.sin(t * 0.55) * 0.03, Math.cos(currentAngle) * camR);
-    camera.lookAt(Math.sin(currentAngle) * R_FRAME, 2.0, -Math.cos(currentAngle) * R_FRAME);
+    const camR = 5.4;
+    camera.position.set(-Math.sin(currentAngle) * camR, 2.22 + Math.sin(t * 0.55) * 0.03, Math.cos(currentAngle) * camR);
+    camera.lookAt(Math.sin(currentAngle) * R_FRAME, 2.08, -Math.cos(currentAngle) * R_FRAME);
 
-    // Animate levitating 3D centerpiece sculpture (reacts to orbit speed)
+    // Animate levitating 3D centerpiece sculpture (frames cleanly below artwork)
     const spinBoost = Math.min(2.8, Math.abs(vel) * 18);
-    sculptureGroup.position.y = 2.08 + Math.sin(t * 1.15) * 0.09;
+    sculptureGroup.position.y = 1.18 + Math.sin(t * 1.15) * 0.07;
     knot.rotation.y += 0.0055 + spinBoost * 0.004;
     knot.rotation.x = Math.sin(t * 0.45) * 0.25;
     cage.rotation.y -= 0.003 + spinBoost * 0.002;
