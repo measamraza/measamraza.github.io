@@ -93,26 +93,27 @@
         <div class="fl-list-grid" id="rg-list-grid"></div>
       </div>
 
-      <!-- Slide-Over Detail Panel -->
-      <aside class="fl-rg__panel" id="rg-panel" aria-hidden="true">
-        <button class="panel-close lab" id="panel-close" type="button" data-tag="CLOSE">CLOSE [ESC]</button>
-        <div class="panel-index lab" id="panel-index">01 / 06 — DATABASE INTERNALS</div>
-        <div class="panel-media">
-          <img id="panel-img" src="" alt="" />
-        </div>
-        <h2 class="panel-title" id="panel-title"></h2>
-        <p class="panel-brief" id="panel-brief"></p>
-        <dl class="panel-dl" id="panel-dl"></dl>
-        <div class="panel-actions">
-          <a class="cta-btn cta-primary" id="panel-live" href="#" target="_blank" rel="noopener" style="display:none" data-tag="LAUNCH">LIVE DEMO ↗</a>
-          <a class="cta-btn" id="panel-gh" href="#" target="_blank" rel="noopener" data-tag="REPO">GITHUB ↗</a>
-        </div>
-        <div class="panel-nav">
-          <button class="lab" id="panel-prev" type="button" data-tag="PREV">← PREVIOUS</button>
-          <button class="lab" id="panel-next" type="button" data-tag="NEXT">NEXT →</button>
-        </div>
-      </aside>
     </section>
+
+    <!-- Slide-Over Detail Panel (outside sticky #gallery so z-index sits cleanly above header) -->
+    <aside class="fl-rg__panel" id="rg-panel" aria-hidden="true">
+      <button class="panel-close lab" id="panel-close" type="button" data-tag="CLOSE">CLOSE [ESC]</button>
+      <div class="panel-index lab" id="panel-index">01 / 06 — DATABASE INTERNALS</div>
+      <div class="panel-media">
+        <img id="panel-img" src="" alt="" />
+      </div>
+      <h2 class="panel-title" id="panel-title"></h2>
+      <p class="panel-brief" id="panel-brief"></p>
+      <dl class="panel-dl" id="panel-dl"></dl>
+      <div class="panel-actions">
+        <a class="cta-btn cta-primary" id="panel-live" href="#" target="_blank" rel="noopener" style="display:none" data-tag="LAUNCH">LIVE DEMO ↗</a>
+        <a class="cta-btn" id="panel-gh" href="#" target="_blank" rel="noopener" data-tag="REPO">GITHUB ↗</a>
+      </div>
+      <div class="panel-nav">
+        <button class="lab" id="panel-prev" type="button" data-tag="PREV">← PREVIOUS</button>
+        <button class="lab" id="panel-next" type="button" data-tag="NEXT">NEXT →</button>
+      </div>
+    </aside>
 
     <!-- ======================================================================
          Seamless Curtain Rising Over Sticky 3D Gallery (tucciostudio.com)
