@@ -157,14 +157,14 @@ body {
 }
 
 /* Character Roll Hover */
-.roll { display: inline-flex; overflow: hidden; white-space: pre; }
+.roll { display: inline-flex; overflow: hidden; white-space: pre; line-height: 1.1; }
 .roll .ch {
   display: inline-block;
-  text-shadow: 0 1.35em 0 currentColor;
+  text-shadow: 0 1.9em 0 currentColor;
   transition: transform 0.48s cubic-bezier(0.25, 1, 0.5, 1);
   transition-delay: calc(var(--i) * 14ms);
 }
-.roll:hover .ch { transform: translateY(-1.35em); }
+.roll:hover .ch { transform: translateY(-1.9em); }
 
 /* Frosted Fixed Topbar */
 .head {
@@ -635,7 +635,7 @@ body.list-mode .fl-rg__list { opacity: 1; visibility: visible; pointer-events: a
 @media (max-width: 900px) {
   .common-grid { grid-template-columns: 1fr; gap: 24px; }
   .col-1, .col-2, .col-3, .col-4, .col-5, .col-2-3, .col-2-4, .col-4-5 { grid-column: 1 / -1; padding-inline: 0; }
-  .grid-spine, .head-nav, .story-stepper { display: none; }
+  .grid-spine, .head-nav, .story-stepper, .story-counter { display: none; }
   .story-track { height: auto; }
   .story-pin { position: relative; height: auto; padding-block: 64px; }
   .story-cards-col { min-height: auto; gap: 16px; }
