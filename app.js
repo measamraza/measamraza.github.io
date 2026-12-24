@@ -3,7 +3,7 @@ import * as THREE from "three";
 // ============================================================================
 // Verified Project & Benchmark Data
 // ============================================================================
-const DRIFTGUARD_LIVE_URL = "https://github.com/measamraza/driftguard-ml"; // Updated automatically after Render deploy
+const DRIFTGUARD_LIVE_URL = "https://measamraza.github.io/driftguard/";
 
 const PROJECTS = [
   {
