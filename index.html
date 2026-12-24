@@ -29,18 +29,22 @@
     </div>
   </div>
 
-  <!-- Film Grain Layer (eugenetkv.com) -->
+  <!-- Film Grain Layer -->
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Custom Difference Cursor + Action Tag (eugenetkv.com) -->
+  <!-- Custom Right-Edge Overlay Scrollbar (tucciostudio.com) -->
+  <div id="tcl-scrollbar" aria-hidden="true"><span id="tcl-thumb"></span></div>
+
+  <!-- Custom Difference Cursor + Action Tag -->
   <div class="cur" id="cur" aria-hidden="true"></div>
   <div class="vtag" id="vtag" aria-hidden="true">DRAG</div>
 
-  <!-- Fixed Minimal Topbar (12-col editorial mix-blend) -->
+  <!-- Fixed Minimal Topbar -->
   <header class="head" id="topbar">
     <a class="brand roll" href="#gallery" data-tag="HOME">MEASAM RAZA</a>
     <nav class="head-nav" aria-label="Primary">
       <a class="roll lab" href="#gallery" data-tag="3D ROOM">GALLERY</a>
+      <a class="roll lab" href="#story" data-tag="CHAPTERS">STORY</a>
       <a class="roll lab" href="#capabilities" data-tag="STACK">CAPABILITIES</a>
       <a class="roll lab" href="#benchmarks" data-tag="METRICS">BENCHMARKS</a>
       <a class="roll lab" href="#contact" data-tag="CONNECT">CONTACT</a>
@@ -52,18 +56,17 @@
   </header>
 
   <main>
-    <!-- [ 01 / gallery ] Fullscreen 3D Rundgalerie (frantz-lamothe.com) -->
+    <!-- Continuous Sticky 3D Gallery Stage (frantz-lamothe.com Rundgalerie) -->
     <section id="gallery" class="rg-section" aria-label="3D Project Gallery">
       <canvas class="fl-rg__stage" id="rg-canvas"></canvas>
 
-      <!-- Architectural Editorial Overlay inside 3D Room -->
       <div class="rg-caption" aria-hidden="true">
         <div class="lab">[ 01 / gallery ]</div>
         <h1 class="rg-title" id="rg-active-title">VECTORDB-OLAP</h1>
         <div class="rg-sub lab" id="rg-active-sub">C++20 · 43.8× VS SQLITE3</div>
       </div>
 
-      <!-- Bottom-left Circular SVG Minimap (frantz-lamothe.com) -->
+      <!-- Bottom-left Circular SVG Minimap -->
       <div class="fl-rg__map" id="rg-map-wrap">
         <svg viewBox="-56 -56 112 112" width="88" height="88" class="fl-map__svg" aria-label="Gallery minimap">
           <circle cx="0" cy="0" r="44" class="fl-map__ring" />
@@ -72,26 +75,24 @@
         </svg>
         <div class="fl-map__meta">
           <div class="lab" id="rg-counter">01 / 06</div>
-          <div class="fl-map__hint lab">DRAG · WHEEL · ←/→</div>
+          <div class="fl-map__hint lab">DRAG · SHIFT+WHEEL · ←/→</div>
         </div>
       </div>
 
-      <!-- Center Scroll Cue -->
-      <a class="rg-scroll-cue lab roll" href="#capabilities" data-tag="SCROLL">↓ SCROLL TO INDEX</a>
+      <a class="rg-scroll-cue lab roll" href="#statement" data-tag="SCROLL">↓ SCROLL TO EXPLORE</a>
 
-      <!-- Bottom-right Mode Toggle (frantz-lamothe.com) -->
       <button class="rg-mode-btn lab" id="rg-mode-btn" type="button" data-tag="VIEW">INDEX LIST</button>
 
-      <!-- Flat 2-Column List Mode Fallback / Toggle (frantz-lamothe.com .fl-rg__list) -->
+      <!-- Flat 2-Column List Mode Toggle -->
       <div class="fl-rg__list" id="rg-list" aria-hidden="true">
         <div class="common-grid list-head">
           <div class="col-1 lab">[ 01 / index ]</div>
-          <div class="col-2-4 list-headline">Six engineering systems. Click any plate to inspect specifications &amp; benchmarks.</div>
+          <div class="col-2-4 list-headline">Six engineering systems. Click any plate to inspect specs &amp; benchmarks.</div>
         </div>
         <div class="fl-list-grid" id="rg-list-grid"></div>
       </div>
 
-      <!-- Right-hand Slide-Over Detail Panel (frantz-lamothe.com .fl-rg__panel) -->
+      <!-- Slide-Over Detail Panel -->
       <aside class="fl-rg__panel" id="rg-panel" aria-hidden="true">
         <button class="panel-close lab" id="panel-close" type="button" data-tag="CLOSE">CLOSE [ESC]</button>
         <div class="panel-index lab" id="panel-index">01 / 06 — DATABASE INTERNALS</div>
@@ -112,98 +113,202 @@
       </aside>
     </section>
 
-    <!-- [ 02 / capabilities ] 5-Column Asymmetric Grid (tucciostudio.com) -->
-    <section id="capabilities" class="editorial-band">
-      <div class="common-grid band-pad">
-        <div class="col-1">
-          <div class="lab section-label">[ 02 / capabilities ]</div>
-        </div>
-        <div class="col-2-3">
-          <h2 class="display-h2 wr"><span>Systems built to measure, not just demo.</span></h2>
-          <ul class="cap-list" id="cap-list"></ul>
-        </div>
-        <div class="col-4-5 cap-detail-col">
-          <div class="lab cap-detail-kicker" id="cap-kicker">01 / SELECTED DISCIPLINE</div>
-          <p class="editorial-lead" id="cap-desc"></p>
-          <div class="cap-tags" id="cap-tags"></div>
-          <div class="cap-proof lab" id="cap-proof"></div>
-        </div>
+    <!-- ======================================================================
+         Seamless Curtain Rising Over Sticky 3D Gallery (tucciostudio.com)
+         Continuous 5-column dotted vertical spine runs across ALL bands below.
+         ====================================================================== -->
+    <div class="editorial-flow" id="editorial-flow">
+      <div class="grid-spine" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
       </div>
-    </section>
 
-    <!-- [ 03 / benchmarks ] Proof & Live ML Demo (tucciostudio.com grid + eugenetkv precision) -->
-    <section id="benchmarks" class="editorial-band band-alt">
-      <div class="common-grid band-pad">
-        <div class="col-1">
-          <div class="lab section-label">[ 03 / benchmarks ]</div>
-          <div class="lab tiny-meta">2,000,000 ORDERS × 50,000 PRODUCTS</div>
-        </div>
-        <div class="col-2-3">
-          <h2 class="display-h2 wr"><span>Reproducible numbers.</span></h2>
-          <div class="q-tabs" id="q-tabs"></div>
-          <pre class="code-box" id="q-sql"></pre>
-          <pre class="code-box code-plan" id="q-explain"></pre>
-        </div>
-        <div class="col-4-5 bench-right">
-          <div class="bench-stat-row">
-            <div>
-              <div class="bench-big" id="q-speedup">43.8×</div>
-              <div class="lab">FASTER THAN SQLITE3</div>
-            </div>
-            <div>
-              <div class="bench-small" id="q-pruned">29 / 31 RGs</div>
-              <div class="lab">ZONE-MAP PRUNED</div>
-            </div>
+      <!-- Statement Wipe + Horizontal Counter-Scrub Band -->
+      <section id="statement" class="flow-band statement-band">
+        <div class="common-grid statement-grid">
+          <div class="col-1">
+            <div class="lab section-label">[ manifesto ]</div>
           </div>
-          <div class="bench-bars" id="q-bars"></div>
-
-          <div class="live-demo-card">
-            <div class="live-demo-top">
-              <span class="status-dot"></span>
-              <span class="lab">LIVE FASTAPI SERVICE · DRIFTGUARD ML</span>
-            </div>
-            <p class="live-demo-copy">Inject concept drift and trigger shadow-gated retraining live in the browser.</p>
-            <div class="live-demo-actions">
-              <a class="cta-btn cta-primary" id="live-demo-cta" href="https://measamraza.github.io/driftguard/" target="_blank" rel="noopener" data-tag="LIVE">LAUNCH DEMO ↗</a>
-              <a class="cta-btn" href="https://github.com/measamraza/vectordb-olap" target="_blank" rel="noopener" data-tag="CODE">OLAP SOURCE ↗</a>
+          <div class="col-2-4">
+            <p class="wipe-statement" id="wipe-statement">
+              Software is easy to demo. Systems that hold up under 2,000,000 rows, concept drift, and real latency budgets are built differently.
+            </p>
+            <div class="band-line-row">
+              <div class="band-reveal" data-reveal="band"><span>FAST-NUCES Islamabad · BS Data Science</span></div>
+              <div class="band-reveal" data-reveal="band"><span>Open-Source · Reproducible · Measured</span></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- [ 04 / contact ] Closing Editorial Footer (tucciostudio.com) -->
-    <footer id="contact" class="site-footer">
-      <div class="common-grid footer-top">
-        <div class="col-1">
-          <div class="lab section-label">[ 04 / contact ]</div>
+        <!-- Symmetrical Counter-Scrub Headlines (tucciostudio.com scrub: 2.2) -->
+        <div class="counter-stage" aria-hidden="true">
+          <div class="counter-row counter-left" id="counter-left">BUILT TO MEASURE</div>
+          <div class="counter-row counter-right" id="counter-right">ENGINEERED TO SCALE</div>
         </div>
-        <div class="col-2-3">
-          <div class="avail-line lab"><span class="status-dot"></span> OPEN TO INTERNSHIPS &amp; MS RESEARCH</div>
-          <h2 class="footer-thesis wr"><span>Built with precision in Islamabad.</span></h2>
-        </div>
-        <div class="col-4-5 footer-time-col">
-          <div class="lab">LOCAL TIME (PKT)</div>
-          <div class="clock" id="pkt-clock">--:--:--</div>
-          <div class="lab" style="margin-top:16px">BS DATA SCIENCE · FAST-NUCES</div>
-        </div>
-      </div>
+      </section>
 
-      <div class="common-grid footer-links-row">
-        <div class="col-1"><a class="lab roll" href="https://github.com/measamraza" target="_blank" rel="noopener" data-tag="OPEN ↗">[ github ]</a></div>
-        <div class="col-2"><a class="lab roll" id="footer-demo-link" href="https://measamraza.github.io/driftguard/" target="_blank" rel="noopener" data-tag="LIVE ↗">[ live demo ]</a></div>
-        <div class="col-3"><a class="lab roll" href="mailto:measamraza280605@gmail.com" data-tag="MAIL">[ measamraza280605@gmail.com ]</a></div>
-        <div class="col-4"><span class="lab">[ islamabad, pk ]</span></div>
-        <div class="col-5" style="text-align:right"><a class="lab roll" href="#gallery" data-tag="TOP ↑">[ back to top ]</a></div>
-      </div>
+      <!-- Pinned 3-Chapter Scroll Story (tucciostudio.com #ts-closeup-story) -->
+      <section id="story" class="story-track" aria-label="Featured Systems Walkthrough">
+        <div class="story-pin">
+          <div class="common-grid story-grid">
+            <div class="col-1 story-left-rail">
+              <div class="lab section-label">[ story ]</div>
+              <div class="story-counter lab" id="story-counter">01 / 03</div>
+            </div>
 
-      <div class="wordmark-wrap" aria-hidden="true">
-        <div class="wordmark">MEASAM RAZA</div>
+            <div class="col-2-3 story-visual-col">
+              <div class="story-frame" id="story-frame">
+                <img class="story-img active" data-ch="0" src="assets/benchmark_latency.png" alt="vectordb-olap 2M-row benchmark" />
+                <img class="story-img" data-ch="1" src="assets/drift_recovery.png" alt="DriftGuard ML drift recovery" />
+                <img class="story-img" data-ch="2" src="assets/star_schema.png" alt="MESHJOIN retail data warehouse star schema" />
+              </div>
+            </div>
+
+            <div class="col-4-5 story-cards-col">
+              <article class="story-card active" data-ch="0">
+                <div class="lab">CHAPTER 01 · DATABASE INTERNALS</div>
+                <h3>vectordb-olap</h3>
+                <p>Vectorized C++20 columnar engine. Zone-map pruning skips 29/31 row groups for <strong>1.52 ms</strong> scans — <strong>43.8×</strong> faster than SQLite3.</p>
+                <div class="story-meta lab">35/35 C++ TESTS · 34.3 MS .VCOL LOAD</div>
+              </article>
+
+              <article class="story-card" data-ch="1">
+                <div class="lab">CHAPTER 02 · STREAMING MLOPS</div>
+                <h3>driftguard-ml</h3>
+                <p>Online feature store, PSI &amp; Bonferroni KS monitors, and shadow-gated promotion recover PR-AUC from <strong>0.30 → 0.68</strong> under concept drift.</p>
+                <a class="story-inline-link lab" href="https://measamraza.github.io/driftguard/" target="_blank" rel="noopener" data-tag="LAUNCH">TRY LIVE IN-BROWSER DEMO ↗</a>
+              </article>
+
+              <article class="story-card" data-ch="2">
+                <div class="lab">CHAPTER 03 · REAL-TIME DWH</div>
+                <h3>meshjoin &amp; olist-bi</h3>
+                <p>Multi-threaded stream-to-disk <strong>MESHJOIN</strong> with load shedding, bounded <strong>CACHEJOIN LRU-100</strong>, zero-gap DQ checks, and 20 OLAP queries.</p>
+                <div class="story-meta lab">397,884 TXS · 99.2% ALERT PRECISION</div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right-side Vertical Progress Stepper + Skip -->
+          <div class="story-stepper">
+            <div class="stepper-track"><span id="story-progress"></span></div>
+            <div class="stepper-nums lab">
+              <span class="active" data-step="0">01</span>
+              <span data-step="1">02</span>
+              <span data-step="2">03</span>
+            </div>
+            <a href="#capabilities" class="skip-btn lab roll" data-tag="SKIP">SKIP ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- [ 02 / capabilities ] Precision Scanline List (tucciostudio.com) -->
+      <section id="capabilities" class="flow-band cap-band">
+        <div class="common-grid band-pad">
+          <div class="col-1">
+            <div class="lab section-label">[ 02 / capabilities ]</div>
+          </div>
+          <div class="col-2-3">
+            <h2 class="display-h2 band-reveal" data-reveal="band"><span>Core engineering stack.</span></h2>
+            <ul class="cap-list" id="cap-list"></ul>
+          </div>
+          <div class="col-4-5 cap-detail-col">
+            <div class="lab cap-detail-kicker" id="cap-kicker">01 / SELECTED DISCIPLINE</div>
+            <p class="editorial-lead" id="cap-desc"></p>
+            <div class="cap-tags" id="cap-tags"></div>
+            <div class="cap-proof lab" id="cap-proof"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [ 03 / benchmarks ] Parallax Proof Band & Interactive Explorer -->
+      <section id="benchmarks" class="flow-band band-alt">
+        <div class="common-grid band-pad">
+          <div class="col-1 p-shift" data-parallax="18">
+            <div class="lab section-label">[ 03 / benchmarks ]</div>
+            <div class="lab tiny-meta">2,000,000 ORDERS × 50,000 PRODUCTS</div>
+          </div>
+          <div class="col-2-3 p-shift" data-parallax="-14">
+            <h2 class="display-h2 band-reveal" data-reveal="band"><span>Verified numbers.</span></h2>
+            <div class="q-tabs" id="q-tabs"></div>
+            <pre class="code-box" id="q-sql"></pre>
+            <pre class="code-box code-plan" id="q-explain"></pre>
+          </div>
+          <div class="col-4-5 bench-right p-shift" data-parallax="22">
+            <div class="bench-stat-row">
+              <div>
+                <div class="bench-big" id="q-speedup">43.8×</div>
+                <div class="lab">FASTER THAN SQLITE3</div>
+              </div>
+              <div>
+                <div class="bench-small" id="q-pruned">29 / 31 RGs</div>
+                <div class="lab">ZONE-MAP PRUNED</div>
+              </div>
+            </div>
+            <div class="bench-bars" id="q-bars"></div>
+
+            <div class="live-demo-card">
+              <div class="live-demo-top">
+                <span class="status-dot"></span>
+                <span class="lab">LIVE SIMULATOR · DRIFTGUARD ML</span>
+              </div>
+              <p class="live-demo-copy">Inject concept drift and trigger shadow-gated model promotion directly in your browser — zero cold start.</p>
+              <div class="live-demo-actions">
+                <a class="cta-btn cta-primary" id="live-demo-cta" href="https://measamraza.github.io/driftguard/" target="_blank" rel="noopener" data-tag="LIVE">LAUNCH DEMO ↗</a>
+                <a class="cta-btn" href="https://github.com/measamraza/vectordb-olap" target="_blank" rel="noopener" data-tag="CODE">OLAP SOURCE ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky Under-Footer Stamp Stage + Depth Blur + Rising Footer Curtain -->
+      <div class="footer-stack" id="contact">
+        <div class="stamp-stage" id="stamp-stage">
+          <div class="stamp-pin">
+            <div class="stamp-center">
+              <div class="lab" style="margin-bottom:12px">[ 04 / signal ]</div>
+              <h2 class="stamp-headline band-reveal" data-reveal="band"><span>From raw data to systems that win benchmarks.</span></h2>
+            </div>
+            <div class="stamp-layer" id="stamp-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div id="footer-depth-blur" aria-hidden="true"></div>
+
+        <footer class="footer-curtain">
+          <div class="common-grid footer-top">
+            <div class="col-1">
+              <div class="lab section-label">[ contact ]</div>
+            </div>
+            <div class="col-2-3">
+              <div class="avail-line lab"><span class="status-dot"></span> OPEN TO INTERNSHIPS &amp; MS RESEARCH</div>
+              <h2 class="footer-thesis band-reveal" data-reveal="band"><span>Let's build something measurable.</span></h2>
+            </div>
+            <div class="col-4-5 footer-time-col">
+              <div class="lab">LOCAL TIME (PKT)</div>
+              <div class="clock" id="pkt-clock">--:--:--</div>
+              <div class="lab" style="margin-top:14px">FAST-NUCES · ISLAMABAD</div>
+            </div>
+          </div>
+
+          <div class="common-grid footer-links-row">
+            <div class="col-1"><a class="lab roll" href="https://github.com/measamraza" target="_blank" rel="noopener" data-tag="OPEN ↗">[ github ]</a></div>
+            <div class="col-2"><a class="lab roll" id="footer-demo-link" href="https://measamraza.github.io/driftguard/" target="_blank" rel="noopener" data-tag="LIVE ↗">[ live demo ]</a></div>
+            <div class="col-3"><a class="lab roll" href="mailto:measamraza280605@gmail.com" data-tag="MAIL">[ measamraza280605@gmail.com ]</a></div>
+            <div class="col-4"><a class="lab roll" href="https://huggingface.co/MeasamRaza" target="_blank" rel="noopener" data-tag="HF ↗">[ hugging face ]</a></div>
+            <div class="col-5" style="text-align:right"><a class="lab roll" href="#gallery" data-tag="TOP ↑">[ back to top ]</a></div>
+          </div>
+
+          <div class="wordmark-wrap" aria-hidden="true">
+            <div class="wordmark" id="footer-wordmark">MEASAM RAZA</div>
+          </div>
+        </footer>
       </div>
-    </footer>
+    </div>
   </main>
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

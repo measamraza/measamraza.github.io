@@ -115,25 +115,25 @@ const PROJECTS = [
 const CAPABILITIES = [
   {
     name: "Database Internals",
-    desc: "Columnar storage layouts, dictionary encoding, zone-map pruning, open-addressing hash joins, and vectorized execution engines built in C++20.",
+    desc: "Columnar storage layouts, dictionary encoding, zone-map pruning, open-addressing hash joins, and vectorized execution engines in C++20.",
     tags: ["C++20", "Vectorized Exec", "Zone Maps", "SQL Parser", "Hash Join"],
     proof: "PROVEN IN VECTORDB-OLAP (43.8× VS SQLITE3)",
   },
   {
     name: "Streaming ML & MLOps",
-    desc: "Low-latency online inference pipelines with sliding-window feature stores, PSI & Bonferroni KS drift monitors, and shadow-gated model promotion.",
+    desc: "Low-latency online inference pipelines with sliding-window feature stores, PSI & Bonferroni KS drift monitors, and shadow-gated promotion.",
     tags: ["Python", "FastAPI", "scikit-learn", "SciPy", "Drift Detection"],
     proof: "PROVEN IN DRIFTGUARD-ML (P95 8.77 MS, PR-AUC 0.30 → 0.68)",
   },
   {
-    name: "Real-Time Data Warehousing",
-    desc: "Hybrid star schemas combining protected historical partitions, append-only deltas, custom MESHJOIN / CACHEJOIN engines, and OLAP analytics.",
+    name: "Real-Time Warehousing",
+    desc: "Hybrid star schemas pairing protected historical partitions with append-only deltas, custom MESHJOIN / CACHEJOIN engines, and OLAP analytics.",
     tags: ["MySQL 8", "MESHJOIN", "CACHEJOIN", "Star Schema", "OLAP"],
     proof: "PROVEN IN OLIST-REALTIME-BI & MESHJOIN-STREAMING-DW",
   },
   {
     name: "Low-Level Systems & Web",
-    desc: "32-bit x86 MASM assembly with direct Win32 API integration alongside sharp, high-frame-rate WebGL/Three.js interactive frontends.",
+    desc: "32-bit x86 MASM assembly with direct Win32 API integration alongside crisp, high-frame-rate WebGL/Three.js interactive interfaces.",
     tags: ["x86 MASM", "Win32 API", "TypeScript", "Three.js", "React"],
     proof: "PROVEN IN TURBO-RACER-X86 & WYNXSOL",
   },
@@ -141,74 +141,137 @@ const CAPABILITIES = [
 
 const BENCHMARKS = [
   {
-    id: "Q1",
-    label: "Q1 · Range",
+    id: "Q1", label: "Q1 · Range",
     sql: "SELECT COUNT(*), SUM(amount) FROM orders\nWHERE day_id BETWEEN 350 AND 364;",
     explain: "HashAggregate\n  VectorizedFilter (selection vector)\n    ColumnarScan (orders: 29/31 RGs pruned)",
-    vdb: 1.52,
-    npy: 7.96,
-    sql3: 66.52,
-    speedup: "43.8×",
-    pruned: "29 / 31 RGs (93.5%)",
+    vdb: 1.52, npy: 7.96, sql3: 66.52, speedup: "43.8×", pruned: "29 / 31 RGs (93.5%)",
   },
   {
-    id: "Q2",
-    label: "Q2 · Scan",
+    id: "Q2", label: "Q2 · Scan",
     sql: "SELECT COUNT(*), SUM(amount), AVG(amount), MAX(amount)\nFROM orders;",
     explain: "HashAggregate (groups=0)\n  ColumnarScan (orders: 2,000,000 rows)",
-    vdb: 39.82,
-    npy: 2.96,
-    sql3: 184.11,
-    speedup: "4.6×",
-    pruned: "0 / 31 RGs (full scan)",
+    vdb: 39.82, npy: 2.96, sql3: 184.11, speedup: "4.6×", pruned: "0 / 31 RGs (full scan)",
   },
   {
-    id: "Q3",
-    label: "Q3 · Group",
+    id: "Q3", label: "Q3 · Group",
     sql: "SELECT region, COUNT(*), SUM(amount) FROM orders\nWHERE qty >= 5 GROUP BY region ORDER BY rev DESC;",
     explain: "Sort (rev DESC)\n  HashAggregate (dict key)\n    VectorizedFilter → ColumnarScan",
-    vdb: 44.7,
-    npy: 44.12,
-    sql3: 468.76,
-    speedup: "10.5×",
-    pruned: "0 / 31 RGs (uniform qty)",
+    vdb: 44.7, npy: 44.12, sql3: 468.76, speedup: "10.5×", pruned: "0 / 31 RGs (uniform qty)",
   },
   {
-    id: "Q4",
-    label: "Q4 · Join",
+    id: "Q4", label: "Q4 · Join",
     sql: "SELECT p.category, COUNT(*), SUM(o.amount)\nFROM orders o INNER JOIN products p\n  ON o.product_id = p.product_id\nGROUP BY p.category ORDER BY rev DESC LIMIT 5;",
     explain: "Limit(5) → TopN partial_sort → HashAggregate\n  HashJoin (open-addressing, build=50k)\n    ColumnarScan (orders: 2,000,000 rows)",
-    vdb: 95.24,
-    npy: 64.74,
-    sql3: 1462.12,
-    speedup: "15.3×",
-    pruned: "0 / 31 RGs (full join)",
+    vdb: 95.24, npy: 64.74, sql3: 1462.12, speedup: "15.3×", pruned: "0 / 31 RGs (full join)",
   },
   {
-    id: "Q5",
-    label: "Q5 · Pruned Join",
+    id: "Q5", label: "Q5 · Pruned Join",
     sql: "SELECT p.category, COUNT(*), SUM(o.amount)\nFROM orders o INNER JOIN products p\n  ON o.product_id = p.product_id\nWHERE o.day_id >= 300 AND o.region = 'North'\nGROUP BY p.category ORDER BY rev DESC LIMIT 5;",
     explain: "Limit(5) → TopN → HashAggregate → VectorizedFilter\n  HashJoin (build=50k)\n    ColumnarScan (orders: 25/31 RGs pruned)",
-    vdb: 7.42,
-    npy: 39.22,
-    sql3: 149.18,
-    speedup: "20.1×",
-    pruned: "25 / 31 RGs (80.6%)",
+    vdb: 7.42, npy: 39.22, sql3: 149.18, speedup: "20.1×", pruned: "25 / 31 RGs (80.6%)",
   },
 ];
 
+const STAMPS = [
+  { text: "C++20 ENGINE", x: "9%",  y: "20%", rot: -9,  accent: true },
+  { text: "43.8× SQLITE3", x: "78%", y: "18%", rot: 7,   accent: false },
+  { text: "PSI + KS DRIFT", x: "14%", y: "72%", rot: 6,   accent: false },
+  { text: "35/35 C++ PASS", x: "74%", y: "70%", rot: -7,  accent: true },
+  { text: "FASTAPI P95 8.8MS", x: "42%", y: "12%", rot: -3, accent: false },
+  { text: "MESHJOIN ETL", x: "5%",  y: "47%", rot: -12, accent: false },
+  { text: "X86 MASM 120×30", x: "82%", y: "44%", rot: 10,  accent: false },
+  { text: "0 DQ GAP", x: "44%", y: "82%", rot: 4,   accent: false },
+];
+
 // ============================================================================
-// Helpers: Poster canvas fallback + character roll splitting
+// Procedural Textures for Architectural 3D Museum Rotunda
 // ============================================================================
+function createPlasterWallTexture(isLight) {
+  const c = document.createElement("canvas");
+  c.width = 1024; c.height = 512;
+  const ctx = c.getContext("2d");
+
+  // Vertical museum wall shading gradient (subtle cornice shadow & baseboard AO)
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  if (isLight) {
+    grad.addColorStop(0, "#d8d5cc");
+    grad.addColorStop(0.14, "#eceae2");
+    grad.addColorStop(0.75, "#e6e3da");
+    grad.addColorStop(1, "#cac6bc");
+  } else {
+    grad.addColorStop(0, "#1c1c1b");
+    grad.addColorStop(0.16, "#2c2b28");
+    grad.addColorStop(0.76, "#272623");
+    grad.addColorStop(1, "#181715");
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  // Subtle Venetian plaster trowel grain
+  for (let i = 0; i < 6500; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 512;
+    const w = 8 + Math.random() * 28;
+    const h = 3 + Math.random() * 9;
+    const alpha = Math.random() * 0.04;
+    ctx.fillStyle = isLight
+      ? (Math.random() > 0.5 ? `rgba(255,255,255,${alpha})` : `rgba(80,75,65,${alpha})`)
+      : (Math.random() > 0.5 ? `rgba(255,250,235,${alpha * 0.9})` : `rgba(0,0,0,${alpha * 1.4})`);
+    ctx.fillRect(x, y, w, h);
+  }
+
+  // Subtle architectural plaster bay joints
+  ctx.strokeStyle = isLight ? "rgba(0,0,0,0.08)" : "rgba(0,0,0,0.28)";
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 6; i++) {
+    const sx = (i / 6) * 1024;
+    ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, 512); ctx.stroke();
+  }
+
+  // Wainscot datum line
+  ctx.strokeStyle = isLight ? "rgba(0,0,0,0.10)" : "rgba(255,245,220,0.07)";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 424); ctx.lineTo(1024, 424); ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createTerrazzoFloorTexture(isLight) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = isLight ? "#d9d6cd" : "#181817";
+  ctx.fillRect(0, 0, 512, 512);
+
+  for (let i = 0; i < 3800; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const r = 0.6 + Math.random() * 2.1;
+    ctx.fillStyle = isLight
+      ? (Math.random() > 0.4 ? "rgba(255,255,255,0.28)" : "rgba(110,104,95,0.2)")
+      : (Math.random() > 0.5 ? "rgba(220,215,200,0.09)" : "rgba(0,0,0,0.28)");
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(5, 5);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function makePosterDataUrl(p) {
   const c = document.createElement("canvas");
   c.width = 960; c.height = 600;
   const ctx = c.getContext("2d");
   ctx.fillStyle = "#111318";
   ctx.fillRect(0, 0, 960, 600);
-  // Subtle grid
   ctx.strokeStyle = "rgba(255,255,255,0.06)";
-  ctx.lineWidth = 1;
   for (let x = 0; x < 960; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 600); ctx.stroke(); }
   for (let y = 0; y < 600; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(960, y); ctx.stroke(); }
   ctx.fillStyle = p.poster.accent;
@@ -228,10 +291,11 @@ function makePosterDataUrl(p) {
   return c.toDataURL("image/png");
 }
 
-PROJECTS.forEach((p) => {
-  if (!p.img && p.poster) p.img = makePosterDataUrl(p);
-});
+PROJECTS.forEach((p) => { if (!p.img && p.poster) p.img = makePosterDataUrl(p); });
 
+// ============================================================================
+// UI Micro-Interactions
+// ============================================================================
 function splitRollText() {
   document.querySelectorAll(".roll").forEach((el) => {
     const txt = el.textContent;
@@ -248,44 +312,45 @@ function splitRollText() {
   });
 }
 
-// ============================================================================
-// Preloader (eugenetkv.com viewfinder counter)
-// ============================================================================
+function splitWordmark() {
+  const wm = document.getElementById("footer-wordmark");
+  const txt = wm.textContent;
+  wm.textContent = "";
+  [...txt].forEach((ch, i) => {
+    const sp = document.createElement("span");
+    sp.className = "wm-ch";
+    sp.style.transitionDelay = `${i * 38}ms`;
+    sp.textContent = ch === " " ? "\u00A0" : ch;
+    wm.appendChild(sp);
+  });
+}
+
 function runPreloader() {
   const pre = document.getElementById("preloader");
   const num = document.getElementById("pre-num");
   let v = 0;
   const tick = () => {
-    v = Math.min(100, v + 9 + Math.floor(Math.random() * 14));
+    v = Math.min(100, v + 11 + Math.floor(Math.random() * 14));
     num.textContent = String(v).padStart(2, "0");
-    if (v < 100) {
-      setTimeout(tick, 32);
-    } else {
-      setTimeout(() => pre.classList.add("done"), 140);
-    }
+    if (v < 100) setTimeout(tick, 28);
+    else setTimeout(() => pre.classList.add("done"), 120);
   };
   tick();
 }
 
-// ============================================================================
-// Custom Difference Cursor (eugenetkv.com)
-// ============================================================================
 function initCursor() {
   if (!window.matchMedia("(pointer: fine)").matches) return;
   const cur = document.getElementById("cur");
   const tag = document.getElementById("vtag");
-  let mx = innerWidth / 2, my = innerHeight / 2;
-  let cx = mx, cy = my;
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
   addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
   const loop = () => {
-    cx += (mx - cx) * 0.24;
-    cy += (my - cy) * 0.24;
+    cx += (mx - cx) * 0.24; cy += (my - cy) * 0.24;
     cur.style.left = `${cx}px`; cur.style.top = `${cy}px`;
     tag.style.left = `${cx}px`; tag.style.top = `${cy}px`;
     requestAnimationFrame(loop);
   };
   loop();
-
   document.addEventListener("pointerover", (e) => {
     const t = e.target.closest("a, button, [data-tag]");
     if (t) {
@@ -300,7 +365,7 @@ function initCursor() {
 }
 
 // ============================================================================
-// 3D Rotunda Gallery (frantz-lamothe.com Rundgalerie)
+// Architectural 3D Museum Rotunda Gallery (frantz-lamothe.com Rundgalerie)
 // ============================================================================
 let threeThemeApply = () => {};
 let activeIdx = 0;
@@ -321,7 +386,6 @@ function updateActiveUI(idx) {
 function focusProject(idx, openDrawer = false) {
   const n = PROJECTS.length;
   const target = ((idx % n) + n) % n;
-  // Shortest angular path
   const desired = target * UNIT;
   let diff = ((desired - targetAngle + Math.PI) % TAU) - Math.PI;
   if (diff < -Math.PI) diff += TAU;
@@ -337,8 +401,7 @@ function openPanel(idx) {
   img.src = p.img; img.alt = p.title;
   document.getElementById("panel-title").textContent = p.title;
   document.getElementById("panel-brief").textContent = p.brief;
-  document.getElementById("panel-dl").innerHTML = p.metrics
-    .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  document.getElementById("panel-dl").innerHTML = p.metrics.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   document.getElementById("panel-gh").href = p.github;
   const liveBtn = document.getElementById("panel-live");
   if (p.live) { liveBtn.href = p.live; liveBtn.style.display = "inline-flex"; }
@@ -396,113 +459,223 @@ function initThreeGallery() {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(54, 1, 0.1, 100);
-  camera.position.set(0, 1.55, 0);
+  const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 100);
 
-  // Cylindrical Rundgalerie room (R=13.2)
-  const R_W = 13.2, H = 5.4, R_FRAME = 12.1;
-  const wallGeo = new THREE.CylinderGeometry(R_W, R_W, H, 64, 1, true);
+  // Room dimensions
+  const R_W = 13.4;
+  const H = 5.6;
+  const R_FRAME = 12.75;
+
+  // Textured Venetian Plaster Cylindrical Wall
+  const wallGeo = new THREE.CylinderGeometry(R_W, R_W, H, 72, 1, true);
   wallGeo.scale(-1, 1, 1);
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.92, metalness: 0.04 });
+  const wallDarkTex = createPlasterWallTexture(false);
+  const wallLightTex = createPlasterWallTexture(true);
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: wallDarkTex,
+    roughness: 0.9,
+    metalness: 0.02,
+  });
   const wall = new THREE.Mesh(wallGeo, wallMat);
   wall.position.y = H / 2;
   scene.add(wall);
 
-  const floorGeo = new THREE.CircleGeometry(R_W, 64);
+  // Polished Terrazzo Concrete Floor
+  const floorGeo = new THREE.CircleGeometry(R_W + 0.1, 72);
   floorGeo.rotateX(-Math.PI / 2);
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x0e0e0e, roughness: 0.85, metalness: 0.1 });
+  const floorDarkTex = createTerrazzoFloorTexture(false);
+  const floorLightTex = createTerrazzoFloorTexture(true);
+  const floorMat = new THREE.MeshStandardMaterial({
+    map: floorDarkTex,
+    roughness: 0.58,
+    metalness: 0.14,
+  });
   scene.add(new THREE.Mesh(floorGeo, floorMat));
 
-  // Architectural floor ring guides
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x3a5cff, transparent: true, opacity: 0.32 });
-  [4.5, 9.6, 12.7].forEach((rad) => {
-    const rg = new THREE.RingGeometry(rad - 0.015, rad + 0.015, 96);
-    rg.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(rg, ringMat);
-    m.position.y = 0.01;
-    scene.add(m);
-  });
+  // Architectural Baseboard Skirting Trim (bottom wall perimeter)
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.55, metalness: 0.25 });
+  const baseboardGeo = new THREE.CylinderGeometry(R_W - 0.08, R_W - 0.08, 0.26, 72, 1, true);
+  baseboardGeo.scale(-1, 1, 1);
+  const baseboard = new THREE.Mesh(baseboardGeo, trimMat);
+  baseboard.position.y = 0.13;
+  scene.add(baseboard);
 
-  // Glowing ceiling oculus halo
-  const oculusGeo = new THREE.RingGeometry(4.2, 4.9, 64);
-  oculusGeo.rotateX(Math.PI / 2);
-  const oculusMat = new THREE.MeshBasicMaterial({ color: 0xecece8, transparent: true, opacity: 0.22 });
-  const oculus = new THREE.Mesh(oculusGeo, oculusMat);
-  oculus.position.y = H - 0.02;
-  scene.add(oculus);
+  // Ceiling Annulus + Cornice Cove + Recessed Skylight Oculus
+  const ceilMat = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.88, metalness: 0.05 });
+  const ceilGeo = new THREE.RingGeometry(4.6, R_W + 0.15, 72);
+  ceilGeo.rotateX(Math.PI / 2);
+  const ceil = new THREE.Mesh(ceilGeo, ceilMat);
+  ceil.position.y = H;
+  scene.add(ceil);
 
-  const ambient = new THREE.AmbientLight(0xffffff, 0.82);
+  // Recessed skylight drum
+  const drumGeo = new THREE.CylinderGeometry(4.6, 4.6, 1.3, 64, 1, true);
+  drumGeo.scale(-1, 1, 1);
+  const drumMat = new THREE.MeshStandardMaterial({ color: 0x2a2a28, roughness: 0.9, side: THREE.DoubleSide });
+  const drum = new THREE.Mesh(drumGeo, drumMat);
+  drum.position.y = H + 0.65;
+  scene.add(drum);
+
+  // Skylight glowing diffuser cap
+  const skyGeo = new THREE.CircleGeometry(4.65, 64);
+  skyGeo.rotateX(Math.PI / 2);
+  const skyMat = new THREE.MeshBasicMaterial({ color: 0xdfe4f0 });
+  const sky = new THREE.Mesh(skyGeo, skyMat);
+  sky.position.y = H + 1.25;
+  scene.add(sky);
+
+  // Ceiling cove molding ring
+  const coveGeo = new THREE.TorusGeometry(R_W - 0.06, 0.12, 12, 72);
+  coveGeo.rotateX(Math.PI / 2);
+  const cove = new THREE.Mesh(coveGeo, trimMat);
+  cove.position.y = H - 0.06;
+  scene.add(cove);
+
+  // Overhead circular gallery track-lighting rail
+  const railMat = new THREE.MeshStandardMaterial({ color: 0x0f0f10, roughness: 0.4, metalness: 0.65 });
+  const railGeo = new THREE.TorusGeometry(8.9, 0.045, 10, 72);
+  railGeo.rotateX(Math.PI / 2);
+  const rail = new THREE.Mesh(railGeo, railMat);
+  rail.position.y = H - 0.42;
+  scene.add(rail);
+
+  // 6 Vertical Architectural Pilasters dividing the exhibition bays
+  const pilasterMat = new THREE.MeshStandardMaterial({ color: 0x21201e, roughness: 0.82, metalness: 0.08 });
+  for (let i = 0; i < 6; i++) {
+    const a = i * UNIT + UNIT / 2;
+    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.42, H, 0.36), pilasterMat);
+    pil.position.set(Math.sin(a) * (R_W - 0.1), H / 2, -Math.cos(a) * (R_W - 0.1));
+    pil.lookAt(0, H / 2, 0);
+    scene.add(pil);
+  }
+
+  // Central Museum Bench / Pouf (classic Rundgalerie anchor)
+  const benchBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.55, 1.48, 0.14, 48),
+    new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5, metalness: 0.3 })
+  );
+  benchBase.position.y = 0.07;
+  scene.add(benchBase);
+  const benchMat = new THREE.MeshStandardMaterial({ color: 0x2d2c29, roughness: 0.92, metalness: 0.02 });
+  const benchTop = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.62, 0.36, 48), benchMat);
+  benchTop.position.y = 0.32;
+  scene.add(benchTop);
+
+  // Floor architectural inlay ring
+  const inlayMat = new THREE.MeshBasicMaterial({ color: 0x3a5cff, transparent: true, opacity: 0.25 });
+  const inlay = new THREE.Mesh(new THREE.RingGeometry(4.6, 4.63, 72).rotateX(-Math.PI / 2), inlayMat);
+  inlay.position.y = 0.012;
+  scene.add(inlay);
+
+  // Gallery lighting
+  const ambient = new THREE.AmbientLight(0xffffff, 0.65);
   scene.add(ambient);
-  const hemi = new THREE.HemisphereLight(0xf6f6f0, 0x222224, 0.55);
+  const hemi = new THREE.HemisphereLight(0xf6f6f0, 0x252420, 0.55);
   scene.add(hemi);
+  const oculusLight = new THREE.PointLight(0xeef2ff, 22, 26, 1.4);
+  oculusLight.position.set(0, H + 0.5, 0);
+  scene.add(oculusLight);
 
-  // Exhibition frames arranged radially around the rotunda
+  // Exhibition Frames + Track Fixtures + Soft Drop Shadows + Museum Plaques
   const loader = new THREE.TextureLoader();
   const frameMeshes = [];
-  const frameMat = new THREE.MeshStandardMaterial({ color: 0x262628, roughness: 0.55, metalness: 0.25 });
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.45, metalness: 0.32 });
+  const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32 });
+  const matBoardMat = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: 0.88 });
 
   PROJECTS.forEach((p, i) => {
     const angle = i * UNIT;
     const group = new THREE.Group();
-    group.position.set(Math.sin(angle) * R_FRAME, 1.85, -Math.cos(angle) * R_FRAME);
-    group.lookAt(0, 1.85, 0);
+    group.position.set(Math.sin(angle) * R_FRAME, 2.05, -Math.cos(angle) * R_FRAME);
+    group.lookAt(0, 2.05, 0);
 
-    // Backing architectural frame
-    const backing = new THREE.Mesh(new THREE.BoxGeometry(5.55, 3.55, 0.12), frameMat);
-    backing.position.z = -0.07;
+    // Wall drop-shadow plane
+    const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.95, 3.95), shadowMat);
+    shadowPlane.position.set(0.08, -0.1, -0.22);
+    group.add(shadowPlane);
+
+    // Architectural frame moulding
+    const backing = new THREE.Mesh(new THREE.BoxGeometry(5.65, 3.65, 0.16), frameMat);
+    backing.position.z = -0.10;
     group.add(backing);
 
-    // Artwork canvas plane
+    // Crisp museum mat board border
+    const matBoard = new THREE.Mesh(new THREE.PlaneGeometry(5.42, 3.42), matBoardMat);
+    matBoard.position.z = -0.012;
+    group.add(matBoard);
+
+    // Artwork canvas
     const tex = loader.load(p.img);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
-    const artMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.04 });
-    const art = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 3.2), artMat);
+    const art = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.12, 3.16),
+      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.38, metalness: 0.03 })
+    );
     art.userData = { projectIdx: i };
     group.add(art);
     frameMeshes.push(art);
 
-    // Museum plaque beneath frame
+    // Museum plaque
     const pc = document.createElement("canvas");
     pc.width = 512; pc.height = 96;
     const pctx = pc.getContext("2d");
-    pctx.fillStyle = "#181818"; pctx.fillRect(0, 0, 512, 96);
-    pctx.fillStyle = "#ecece8"; pctx.font = "600 30px 'Space Grotesk', sans-serif";
+    pctx.fillStyle = "#141414"; pctx.fillRect(0, 0, 512, 96);
+    pctx.fillStyle = "#ecece8"; pctx.font = "600 28px 'Space Grotesk', sans-serif";
     pctx.fillText(`${p.num}  ${p.title.toUpperCase()}`, 18, 42);
-    pctx.fillStyle = "#8f8f8b"; pctx.font = "400 18px 'IBM Plex Mono', monospace";
-    pctx.fillText(p.sub, 18, 74);
+    pctx.fillStyle = "#8f8f8b"; pctx.font = "400 17px 'IBM Plex Mono', monospace";
+    pctx.fillText(p.sub, 18, 72);
     const ptex = new THREE.CanvasTexture(pc);
     ptex.colorSpace = THREE.SRGBColorSpace;
-    const plaque = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.7, 0.5),
-      new THREE.MeshBasicMaterial({ map: ptex })
-    );
-    plaque.position.set(0, -2.18, 0.01);
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.44), new THREE.MeshBasicMaterial({ map: ptex }));
+    plaque.position.set(0, -2.28, -0.02);
     group.add(plaque);
 
-    // Dedicated warm spotlight hitting each frame
-    const spot = new THREE.PointLight(0xfff0d4, 18, 12, 1.6);
-    spot.position.set(0, 2.1, 2.5);
+    // Track lamp fixture hanging from rail
+    const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 0.32, 16), railMat);
+    lamp.position.set(0, H - 0.56 - 2.05, 3.85);
+    lamp.rotation.x = 0.65;
+    group.add(lamp);
+
+    // Warm gallery spotlight washing the frame & plaster wall
+    const spot = new THREE.PointLight(0xffe9c4, 24, 14, 1.5);
+    spot.position.set(0, 2.2, 2.7);
     group.add(spot);
+
+    // Soft wall glow halo behind spotlight
+    const floorGlow = new THREE.Mesh(
+      new THREE.CircleGeometry(2.4, 32).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xffe9c4, transparent: true, opacity: 0.045 })
+    );
+    floorGlow.position.set(0, -2.035, 1.8);
+    group.add(floorGlow);
 
     scene.add(group);
   });
 
   threeThemeApply = (isLight) => {
-    scene.background = new THREE.Color(isLight ? 0xf2f2ed : 0x0b0b0b);
-    wallMat.color.setHex(isLight ? 0xe7e7e1 : 0x161616);
-    floorMat.color.setHex(isLight ? 0xdeded7 : 0x0e0e0e);
-    frameMat.color.setHex(isLight ? 0x1a1a1a : 0x262628);
-    ringMat.color.setHex(isLight ? 0x133dfb : 0x3a5cff);
-    oculusMat.color.setHex(isLight ? 0x111111 : 0xecece8);
-    ambient.intensity = isLight ? 1.1 : 0.82;
+    scene.background = new THREE.Color(isLight ? 0xe6e4dd : 0x0b0b0b);
+    scene.fog = new THREE.FogExp2(isLight ? 0xe6e4dd : 0x0b0b0b, 0.026);
+    wallMat.map = isLight ? wallLightTex : wallDarkTex;
+    wallMat.needsUpdate = true;
+    floorMat.map = isLight ? floorLightTex : floorDarkTex;
+    floorMat.needsUpdate = true;
+    ceilMat.color.setHex(isLight ? 0xefede6 : 0x151515);
+    drumMat.color.setHex(isLight ? 0xe1dfd6 : 0x262624);
+    skyMat.color.setHex(isLight ? 0xffffff : 0xd5dceb);
+    pilasterMat.color.setHex(isLight ? 0xdad7ce : 0x21201e);
+    trimMat.color.setHex(isLight ? 0xbab6ac : 0x101010);
+    benchMat.color.setHex(isLight ? 0x45433f : 0x2d2c29);
+    frameMat.color.setHex(isLight ? 0x18181a : 0x141416);
+    inlayMat.color.setHex(isLight ? 0x133dfb : 0x3a5cff);
+    ambient.intensity = isLight ? 0.92 : 0.65;
+    oculusLight.intensity = isLight ? 26 : 22;
   };
   threeThemeApply(document.documentElement.dataset.theme === "light");
 
-  // Orbit position (smooth inside the rotunda looking outward)
   const resize = () => {
     const w = canvas.parentElement.clientWidth || innerWidth;
     const h = canvas.parentElement.clientHeight || innerHeight;
@@ -513,7 +686,6 @@ function initThreeGallery() {
   resize();
   addEventListener("resize", resize);
 
-  // Pointer drag, click raycast, wheel orbit (only inside #gallery)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let dragging = false, moved = false, startX = 0, lastX = 0;
@@ -533,20 +705,16 @@ function initThreeGallery() {
       targetAngle -= dx * 0.0042;
     }
   });
-  canvas.addEventListener("pointerup", (e) => {
+  canvas.addEventListener("pointerup", () => {
     if (!dragging) return;
     dragging = false;
     if (!moved) {
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(frameMeshes, false);
-      if (hits.length > 0) {
-        focusProject(hits[0].object.userData.projectIdx, true);
-      }
+      if (hits.length > 0) focusProject(hits[0].object.userData.projectIdx, true);
     }
   });
 
-  // Wheel rotates the rotunda when hovering the gallery horizontally or Shift-scrolling;
-  // normal vertical scroll still lets users glide naturally down to [02 / capabilities].
   canvas.addEventListener("wheel", (e) => {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
       e.preventDefault();
@@ -560,7 +728,6 @@ function initThreeGallery() {
     if (e.key === "ArrowLeft") focusProject(activeIdx - 1, document.getElementById("rg-panel").classList.contains("open"));
   });
 
-  // Gentle idle intro rotation
   const needle = document.getElementById("rg-needle");
   const clock = new THREE.Clock();
   const render = () => {
@@ -568,32 +735,244 @@ function initThreeGallery() {
     if (document.body.classList.contains("list-mode")) return;
     const t = clock.getElapsedTime();
     currentAngle += (targetAngle - currentAngle) * 0.085;
-
-    // Slight breathing camera path inside rotunda center
-    const camR = 2.6;
-    camera.position.set(
-      -Math.sin(currentAngle) * camR,
-      1.72 + Math.sin(t * 0.6) * 0.04,
-      Math.cos(currentAngle) * camR
-    );
-    camera.lookAt(
-      Math.sin(currentAngle) * R_FRAME,
-      1.85,
-      -Math.cos(currentAngle) * R_FRAME
-    );
+    const camR = 3.2;
+    camera.position.set(-Math.sin(currentAngle) * camR, 1.78 + Math.sin(t * 0.55) * 0.03, Math.cos(currentAngle) * camR);
+    camera.lookAt(Math.sin(currentAngle) * R_FRAME, 2.0, -Math.cos(currentAngle) * R_FRAME);
 
     const norm = (((currentAngle / UNIT) % PROJECTS.length) + PROJECTS.length) % PROJECTS.length;
     const nearest = Math.round(norm) % PROJECTS.length;
     if (nearest !== activeIdx) updateActiveUI(nearest);
     needle.setAttribute("transform", `rotate(${((currentAngle * 180) / Math.PI).toFixed(1)})`);
-
     renderer.render(scene, camera);
   };
   render();
 }
 
 // ============================================================================
-// Capabilities, Benchmarks, Clock, Theme, Reveals
+// tucciostudio.com Scroll Choreography (Lenis + GSAP ScrollTrigger)
+// ============================================================================
+function buildStamps() {
+  const layer = document.getElementById("stamp-layer");
+  layer.innerHTML = STAMPS.map(
+    (s, i) => `<div class="proof-stamp${s.accent ? " accent" : ""}" data-si="${i}" style="left:${s.x};top:${s.y};transform:rotate(${s.rot}deg) scale(0.85);opacity:0">${s.text}</div>`
+  ).join("");
+}
+
+function initTuccioScroll() {
+  // Custom right-edge overlay scrollbar
+  const bar = document.getElementById("tcl-scrollbar");
+  const thumb = document.getElementById("tcl-thumb");
+  let hideTimer = null;
+  const updateScrollbar = () => {
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    if (docH <= 0) return;
+    const ratio = innerHeight / document.documentElement.scrollHeight;
+    const tH = Math.max(36, innerHeight * ratio);
+    const maxTravel = innerHeight - 28 - tH;
+    thumb.style.height = `${tH}px`;
+    thumb.style.transform = `translateY(${(scrollY / docH) * maxTravel}px)`;
+    bar.classList.add("scrolling");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => bar.classList.remove("scrolling"), 650);
+  };
+  addEventListener("scroll", updateScrollbar, { passive: true });
+  addEventListener("resize", updateScrollbar);
+
+  // Sync Lenis + GSAP ScrollTrigger
+  const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  const hasLenis = typeof window.Lenis === "function";
+  let lenis = null;
+
+  if (hasLenis) {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+  }
+
+  if (hasGsap) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    if (lenis) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+      window.gsap.ticker.lagSmoothing(0);
+    }
+
+    const gsap = window.gsap;
+    const ST = window.ScrollTrigger;
+
+    // 1. Block-Curtain Line Reveals ([data-reveal="band"])
+    document.querySelectorAll('[data-reveal="band"]').forEach((el) => {
+      ST.create({
+        trigger: el,
+        start: "top 86%",
+        once: true,
+        onEnter: () => el.classList.add("is-revealed"),
+      });
+    });
+
+    // 2. Horizontal clip-path wipe statement
+    gsap.fromTo(
+      "#wipe-statement",
+      { clipPath: "inset(0 100% 0 0)" },
+      {
+        clipPath: "inset(0 0% 0 0)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#statement",
+          start: "top 80%",
+          end: "top 22%",
+          scrub: 1.1,
+        },
+      }
+    );
+
+    // 3. Symmetrical Counter-Scrub Display Headlines (tucciostudio.com)
+    gsap.fromTo(
+      "#counter-left",
+      { xPercent: -16 },
+      {
+        xPercent: 16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".counter-stage",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 2.2,
+        },
+      }
+    );
+    gsap.fromTo(
+      "#counter-right",
+      { xPercent: 16 },
+      {
+        xPercent: -16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".counter-stage",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 2.2,
+        },
+      }
+    );
+
+    // 4. Pinned 3-Chapter Scroll Story (#story)
+    const storyImgs = document.querySelectorAll(".story-img");
+    const storyCards = document.querySelectorAll(".story-card");
+    const stepNums = document.querySelectorAll(".stepper-nums span");
+    const progressEl = document.getElementById("story-progress");
+    const counterEl = document.getElementById("story-counter");
+    let curCh = 0;
+
+    ST.create({
+      trigger: "#story",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: true,
+      onUpdate: (self) => {
+        if (innerWidth <= 900) return;
+        const p = self.progress;
+        progressEl.style.transform = `scaleY(${Math.max(0.08, p)})`;
+        const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+        if (idx !== curCh) {
+          curCh = idx;
+          counterEl.textContent = `0${idx + 1} / 03`;
+          storyImgs.forEach((el, i) => el.classList.toggle("active", i === idx));
+          storyCards.forEach((el, i) => el.classList.toggle("active", i === idx));
+          stepNums.forEach((el, i) => el.classList.toggle("active", i === idx));
+        }
+      },
+    });
+
+    // 5. Differential Column Parallax on #benchmarks
+    if (innerWidth > 900) {
+      document.querySelectorAll(".p-shift").forEach((el) => {
+        const y = Number(el.dataset.parallax || 16);
+        gsap.fromTo(
+          el,
+          { y: -y },
+          {
+            y,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#benchmarks",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          }
+        );
+      });
+    }
+
+    // 6. Sticky Under-Footer Proof Stamps Pop & Drift
+    const stampEls = document.querySelectorAll(".proof-stamp");
+    const tlStamps = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#stamp-stage",
+        start: "top 65%",
+        end: "bottom bottom",
+        scrub: 1,
+      },
+    });
+    stampEls.forEach((el, i) => {
+      const baseRot = STAMPS[i].rot;
+      const driftY = (i % 2 === 0 ? -1 : 1) * (35 + (i % 3) * 18);
+      tlStamps.to(
+        el,
+        {
+          opacity: 1,
+          scale: 1,
+          y: driftY,
+          rotation: baseRot + (i % 2 === 0 ? 6 : -6),
+          duration: 0.45,
+          ease: "power2.out",
+        },
+        i * 0.08
+      );
+    });
+
+    // 7. Progressive Footer Depth-Blur Veil as Curtain Rises
+    const blurEl = document.getElementById("footer-depth-blur");
+    ST.create({
+      trigger: ".footer-curtain",
+      start: "top bottom",
+      end: "top 25%",
+      scrub: true,
+      onUpdate: (self) => {
+        const p = self.progress;
+        blurEl.style.setProperty("--veil-op", (p * 0.35).toFixed(3));
+        blurEl.style.setProperty("--veil-blur", `${(p * 6).toFixed(2)}px`);
+      },
+      onLeaveBack: () => {
+        blurEl.style.setProperty("--veil-op", "0");
+        blurEl.style.setProperty("--veil-blur", "0px");
+      },
+    });
+
+    // 8. Footer Drafting Wordmark Letter Reveal
+    ST.create({
+      trigger: ".wordmark-wrap",
+      start: "top 92%",
+      once: true,
+      onEnter: () => document.getElementById("footer-wordmark").classList.add("in"),
+    });
+  } else {
+    // Graceful fallback if GSAP CDN unavailable
+    document.querySelectorAll('[data-reveal="band"]').forEach((el) => el.classList.add("is-revealed"));
+    document.getElementById("wipe-statement").style.clipPath = "inset(0 0 0 0)";
+    document.getElementById("footer-wordmark").classList.add("in");
+    if (lenis) {
+      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+}
+
+// ============================================================================
+// Capabilities, Benchmarks, Clock, Theme & Controls
 // ============================================================================
 function initCapabilities() {
   const list = document.getElementById("cap-list");
@@ -606,7 +985,14 @@ function initCapabilities() {
     document.getElementById("cap-proof").textContent = c.proof;
   };
   list.innerHTML = CAPABILITIES.map(
-    (c, i) => `<li><button class="cap-item${i === 0 ? " active" : ""}" type="button" data-i="${i}" data-tag="SELECT"><span>${c.name}</span><span class="cap-dot"></span></button></li>`
+    (c, i) => `<li><button class="cap-item${i === 0 ? " active" : ""}" type="button" data-i="${i}" data-tag="SELECT">
+      <span class="cap-label-wrap">
+        <span class="cap-ghost">${c.name}</span>
+        <span class="cap-fill" aria-hidden="true">${c.name}</span>
+        <span class="cap-scanline" aria-hidden="true"></span>
+      </span>
+      <span class="cap-dot"></span>
+    </button></li>`
   ).join("");
   list.querySelectorAll(".cap-item").forEach((b) => {
     b.addEventListener("click", () => show(Number(b.dataset.i)));
@@ -642,9 +1028,7 @@ function initBenchmarks() {
   tabs.innerHTML = BENCHMARKS.map(
     (b, i) => `<button class="q-tab${i === 0 ? " active" : ""}" type="button" data-i="${i}" data-tag="QUERY">${b.label}</button>`
   ).join("");
-  tabs.querySelectorAll(".q-tab").forEach((t) => {
-    t.addEventListener("click", () => show(Number(t.dataset.i)));
-  });
+  tabs.querySelectorAll(".q-tab").forEach((t) => t.addEventListener("click", () => show(Number(t.dataset.i))));
   show(0);
 }
 
@@ -657,18 +1041,6 @@ function initClock() {
   const tick = () => { el.textContent = fmt.format(new Date()); };
   tick();
   setInterval(tick, 1000);
-}
-
-function initReveals() {
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    },
-    { threshold: 0.25 }
-  );
-  document.querySelectorAll(".wr").forEach((el) => io.observe(el));
 }
 
 function initControls() {
@@ -690,13 +1062,6 @@ function initControls() {
   document.getElementById("panel-close").addEventListener("click", closePanel);
   document.getElementById("panel-prev").addEventListener("click", () => focusProject(activeIdx - 1, true));
   document.getElementById("panel-next").addEventListener("click", () => focusProject(activeIdx + 1, true));
-
-  // Optional Lenis smooth scroll
-  if (typeof window.Lenis === "function") {
-    const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-  }
 }
 
 // ============================================================================
@@ -704,11 +1069,13 @@ function initControls() {
 // ============================================================================
 runPreloader();
 splitRollText();
+splitWordmark();
 initCursor();
 buildMinimapAndList();
 initThreeGallery();
+buildStamps();
 initCapabilities();
 initBenchmarks();
 initClock();
-initReveals();
 initControls();
+addEventListener("load", () => initTuccioScroll());
