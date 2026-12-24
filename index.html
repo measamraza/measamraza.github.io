@@ -53,6 +53,7 @@
       <button class="theme-btn lab" id="theme-toggle" type="button" aria-label="Toggle color theme" data-tag="THEME">LIGHT</button>
       <a class="roll lab ext-link" href="https://github.com/measamraza" target="_blank" rel="noopener" data-tag="OPEN ↗">GITHUB ↗</a>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   </header>
 
   <main>
@@ -118,6 +119,7 @@
          Continuous 5-column dotted vertical spine runs across ALL bands below.
          ====================================================================== -->
     <div class="editorial-flow" id="editorial-flow">
+      <canvas id="ambient-gl" aria-hidden="true"></canvas>
       <div class="grid-spine" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
       </div>
@@ -159,7 +161,7 @@
               <div class="story-frame" id="story-frame">
                 <img class="story-img active" data-ch="0" src="assets/benchmark_latency.png" alt="vectordb-olap 2M-row benchmark" />
                 <img class="story-img" data-ch="1" src="assets/drift_recovery.png" alt="DriftGuard ML drift recovery" />
-                <img class="story-img" data-ch="2" src="assets/star_schema.png" alt="MESHJOIN retail data warehouse star schema" />
+                <img class="story-img" data-ch="2" src="assets/meshjoin_architecture.png" alt="MESHJOIN streaming ETL and retail star schema architecture" />
               </div>
             </div>
 

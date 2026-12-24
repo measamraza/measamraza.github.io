@@ -64,7 +64,7 @@ const PROJECTS = [
     title: "meshjoin-streaming-dw",
     domain: "Streaming ETL",
     sub: "MESHJOIN · 20 OLAP Queries",
-    img: "assets/star_schema.png",
+    img: "assets/meshjoin_architecture.png",
     brief: "Multi-threaded custom MESHJOIN stream-to-disk join engine with peak load shedding, recovery cache, and 20 OLAP analytical queries over 397,884 retail records.",
     metrics: [
       ["Throughput", "397,884 cleaned transactions"],
@@ -368,6 +368,7 @@ function initCursor() {
 // Architectural 3D Museum Rotunda Gallery (frantz-lamothe.com Rundgalerie)
 // ============================================================================
 let threeThemeApply = () => {};
+let ambientThemeApply = () => {};
 let activeIdx = 0;
 let targetAngle = 0;
 let currentAngle = 0;
@@ -552,7 +553,7 @@ function initThreeGallery() {
     scene.add(pil);
   }
 
-  // Central Museum Bench / Pouf (classic Rundgalerie anchor)
+  // Central Museum Bench / Pouf + Levitating Dual-Layer 3D Data Sculpture
   const benchBase = new THREE.Mesh(
     new THREE.CylinderGeometry(1.55, 1.48, 0.14, 48),
     new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5, metalness: 0.3 })
@@ -563,6 +564,43 @@ function initThreeGallery() {
   const benchTop = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.62, 0.36, 48), benchMat);
   benchTop.position.y = 0.32;
   scene.add(benchTop);
+
+  // Sculptural museum plinth rising subtly at rotunda core
+  const plinthMat = new THREE.MeshStandardMaterial({ color: 0x191918, roughness: 0.65, metalness: 0.18 });
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.88, 32), plinthMat);
+  plinth.position.y = 0.94;
+  scene.add(plinth);
+
+  const sculptureGroup = new THREE.Group();
+  sculptureGroup.position.y = 2.08;
+  const knotMat = new THREE.MeshStandardMaterial({
+    color: 0x3a5cff, roughness: 0.22, metalness: 0.78,
+    emissive: 0x12227a, emissiveIntensity: 0.45,
+  });
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.42, 0.11, 128, 18, 2, 3), knotMat);
+  sculptureGroup.add(knot);
+  const cageMat = new THREE.MeshBasicMaterial({ color: 0xecece8, wireframe: true, transparent: true, opacity: 0.26 });
+  const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(0.84, 1), cageMat);
+  sculptureGroup.add(cage);
+  scene.add(sculptureGroup);
+
+  // Volumetric Skylight Dust Motes (220 gentle drifting particles)
+  const moteCount = 220;
+  const motePos = new Float32Array(moteCount * 3);
+  for (let i = 0; i < moteCount; i++) {
+    const r = Math.sqrt(Math.random()) * 6.8;
+    const th = Math.random() * Math.PI * 2;
+    motePos[i * 3] = Math.cos(th) * r;
+    motePos[i * 3 + 1] = 0.5 + Math.random() * (H + 0.3);
+    motePos[i * 3 + 2] = Math.sin(th) * r;
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+  const moteMat = new THREE.PointsMaterial({
+    color: 0xffe9c4, size: 0.055, transparent: true, opacity: 0.46, depthWrite: false,
+  });
+  const motes = new THREE.Points(moteGeo, moteMat);
+  scene.add(motes);
 
   // Floor architectural inlay ring
   const inlayMat = new THREE.MeshBasicMaterial({ color: 0x3a5cff, transparent: true, opacity: 0.25 });
@@ -582,6 +620,7 @@ function initThreeGallery() {
   // Exhibition Frames + Track Fixtures + Soft Drop Shadows + Museum Plaques
   const loader = new THREE.TextureLoader();
   const frameMeshes = [];
+  const frameRecords = [];
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.45, metalness: 0.32 });
   const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32 });
   const matBoardMat = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: 0.88 });
@@ -589,7 +628,8 @@ function initThreeGallery() {
   PROJECTS.forEach((p, i) => {
     const angle = i * UNIT;
     const group = new THREE.Group();
-    group.position.set(Math.sin(angle) * R_FRAME, 2.05, -Math.cos(angle) * R_FRAME);
+    const basePos = new THREE.Vector3(Math.sin(angle) * R_FRAME, 2.05, -Math.cos(angle) * R_FRAME);
+    group.position.copy(basePos);
     group.lookAt(0, 2.05, 0);
 
     // Wall drop-shadow plane
@@ -653,6 +693,7 @@ function initThreeGallery() {
     floorGlow.position.set(0, -2.035, 1.8);
     group.add(floorGlow);
 
+    frameRecords.push({ group, art, spot, backing, matBoard, lift: 0 });
     scene.add(group);
   });
 
@@ -669,10 +710,16 @@ function initThreeGallery() {
     pilasterMat.color.setHex(isLight ? 0xdad7ce : 0x21201e);
     trimMat.color.setHex(isLight ? 0xbab6ac : 0x101010);
     benchMat.color.setHex(isLight ? 0x45433f : 0x2d2c29);
+    plinthMat.color.setHex(isLight ? 0xcac6bc : 0x191918);
+    knotMat.color.setHex(isLight ? 0x133dfb : 0x3a5cff);
+    cageMat.color.setHex(isLight ? 0x0d0d0d : 0xecece8);
+    moteMat.color.setHex(isLight ? 0x6b675c : 0xffe9c4);
+    moteMat.opacity = isLight ? 0.34 : 0.46;
     frameMat.color.setHex(isLight ? 0x18181a : 0x141416);
     inlayMat.color.setHex(isLight ? 0x133dfb : 0x3a5cff);
     ambient.intensity = isLight ? 0.92 : 0.65;
     oculusLight.intensity = isLight ? 26 : 22;
+    ambientThemeApply(isLight);
   };
   threeThemeApply(document.documentElement.dataset.theme === "light");
 
@@ -688,7 +735,9 @@ function initThreeGallery() {
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  let dragging = false, moved = false, startX = 0, lastX = 0;
+  const curEl = document.getElementById("cur");
+  const tagEl = document.getElementById("vtag");
+  let dragging = false, moved = false, startX = 0, lastX = 0, hoveredIdx = -1;
 
   canvas.addEventListener("pointerdown", (e) => {
     dragging = true; moved = false; startX = lastX = e.clientX;
@@ -703,8 +752,25 @@ function initThreeGallery() {
       lastX = e.clientX;
       if (Math.abs(e.clientX - startX) > 6) moved = true;
       targetAngle -= dx * 0.0042;
+      hoveredIdx = -1;
+    } else {
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(frameMeshes, false);
+      hoveredIdx = hits.length > 0 ? hits[0].object.userData.projectIdx : -1;
+      if (curEl && tagEl) {
+        if (hoveredIdx >= 0) {
+          curEl.classList.add("active");
+          tagEl.textContent = "INSPECT";
+          tagEl.classList.add("show");
+        } else {
+          curEl.classList.remove("active");
+          tagEl.textContent = "DRAG";
+          tagEl.classList.remove("show");
+        }
+      }
     }
   });
+  canvas.addEventListener("pointerleave", () => { hoveredIdx = -1; });
   canvas.addEventListener("pointerup", () => {
     if (!dragging) return;
     dragging = false;
@@ -734,10 +800,34 @@ function initThreeGallery() {
     requestAnimationFrame(render);
     if (document.body.classList.contains("list-mode")) return;
     const t = clock.getElapsedTime();
-    currentAngle += (targetAngle - currentAngle) * 0.085;
+    const vel = targetAngle - currentAngle;
+    currentAngle += vel * 0.085;
     const camR = 3.2;
     camera.position.set(-Math.sin(currentAngle) * camR, 1.78 + Math.sin(t * 0.55) * 0.03, Math.cos(currentAngle) * camR);
     camera.lookAt(Math.sin(currentAngle) * R_FRAME, 2.0, -Math.cos(currentAngle) * R_FRAME);
+
+    // Animate levitating 3D centerpiece sculpture (reacts to orbit speed)
+    const spinBoost = Math.min(2.8, Math.abs(vel) * 18);
+    sculptureGroup.position.y = 2.08 + Math.sin(t * 1.15) * 0.09;
+    knot.rotation.y += 0.0055 + spinBoost * 0.004;
+    knot.rotation.x = Math.sin(t * 0.45) * 0.25;
+    cage.rotation.y -= 0.003 + spinBoost * 0.002;
+    cage.rotation.z += 0.0018;
+
+    // Gentle skylight dust mote drift
+    motes.rotation.y = t * 0.02;
+    motes.position.y = Math.sin(t * 0.35) * 0.14;
+
+    // Smooth 3D hover lift + spotlight boost on framed exhibits
+    frameRecords.forEach((fr, idx) => {
+      const goal = idx === hoveredIdx ? 1 : 0;
+      fr.lift += (goal - fr.lift) * 0.14;
+      const zOff = fr.lift * 0.22;
+      fr.art.position.z = zOff;
+      fr.matBoard.position.z = -0.012 + zOff;
+      fr.backing.position.z = -0.10 + zOff;
+      fr.spot.intensity = 24 + fr.lift * 16;
+    });
 
     const norm = (((currentAngle / UNIT) % PROJECTS.length) + PROJECTS.length) % PROJECTS.length;
     const nearest = Math.round(norm) % PROJECTS.length;
@@ -746,6 +836,132 @@ function initThreeGallery() {
     renderer.render(scene, camera);
   };
   render();
+}
+
+// ============================================================================
+// Scroll-Synchronized 3D Ambient Wireframe Lattice Background (#ambient-gl)
+// ============================================================================
+function initAmbientLattice() {
+  const canvas = document.getElementById("ambient-gl");
+  if (!canvas) return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+  } catch {
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 80);
+  camera.position.set(0, 0, 14);
+
+  const wireMatA = new THREE.MeshBasicMaterial({ color: 0x3a5cff, wireframe: true, transparent: true, opacity: 0.28 });
+  const wireMatB = new THREE.MeshBasicMaterial({ color: 0xecece8, wireframe: true, transparent: true, opacity: 0.14 });
+
+  const shapes = [
+    { mesh: new THREE.Mesh(new THREE.IcosahedronGeometry(3.2, 1), wireMatA), base: [-6.4, 1.8, -4], speed: 0.16 },
+    { mesh: new THREE.Mesh(new THREE.OctahedronGeometry(2.6, 0), wireMatB),  base: [6.8, -2.0, -6], speed: -0.22 },
+    { mesh: new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.5, 10, 28), wireMatA), base: [4.2, 4.4, -10], speed: 0.12 },
+  ];
+  shapes.forEach((s) => { s.mesh.position.set(...s.base); scene.add(s.mesh); });
+
+  ambientThemeApply = (isLight) => {
+    wireMatA.color.setHex(isLight ? 0x133dfb : 0x3a5cff);
+    wireMatB.color.setHex(isLight ? 0x0d0d0d : 0xecece8);
+  };
+  ambientThemeApply(document.documentElement.dataset.theme === "light");
+
+  const resize = () => {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  };
+  resize();
+  addEventListener("resize", resize);
+
+  let pmx = 0, pmy = 0;
+  addEventListener("pointermove", (e) => {
+    pmx = (e.clientX / innerWidth - 0.5) * 1.4;
+    pmy = (e.clientY / innerHeight - 0.5) * 0.9;
+  }, { passive: true });
+
+  const render = () => {
+    requestAnimationFrame(render);
+    const show = scrollY > innerHeight * 0.55;
+    canvas.classList.toggle("visible", show);
+    if (!show) return;
+
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const prog = scrollY / maxScroll;
+    shapes.forEach((s, i) => {
+      s.mesh.rotation.x = prog * Math.PI * 1.6 * (i % 2 === 0 ? 1 : -1) + pmy * 0.18;
+      s.mesh.rotation.y = prog * Math.PI * 2.2 * (i % 2 === 0 ? -1 : 1) + pmx * 0.24 + performance.now() * 0.00012 * s.speed * 10;
+      s.mesh.position.y = s.base[1] + Math.sin(prog * Math.PI * 3 + i * 2) * 0.9;
+    });
+    renderer.render(scene, camera);
+  };
+  render();
+}
+
+// ============================================================================
+// Tactile Micro-FX: Scroll Progress Bar, 3D Card Tilt & Magnetic Buttons
+// ============================================================================
+function initTactileFX() {
+  const progBar = document.getElementById("scroll-progress-bar");
+  const onScroll = () => {
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    const p = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
+    if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+
+  // 3D perspective tilt + cursor radial glare on cards
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".list-card, .live-demo-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+    const rx = (0.5 - y) * 5;
+    const ry = (x - 0.5) * 5;
+    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+  });
+  document.addEventListener("pointerout", (e) => {
+    const card = e.target.closest(".list-card, .live-demo-card");
+    if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+  });
+
+  // Subtle magnetic pull on CTA & mode buttons
+  document.querySelectorAll(".cta-btn, .rg-mode-btn").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+  });
+}
+
+function animateSpeedup(el, targetText) {
+  const target = parseFloat(targetText);
+  if (Number.isNaN(target)) { el.textContent = targetText; return; }
+  const t0 = performance.now();
+  const dur = 420;
+  const tick = (now) => {
+    const k = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = `${(target * eased).toFixed(1)}×`;
+    if (k < 1) requestAnimationFrame(tick);
+    else el.textContent = targetText;
+  };
+  requestAnimationFrame(tick);
 }
 
 // ============================================================================
@@ -1007,7 +1223,7 @@ function initBenchmarks() {
     tabs.querySelectorAll(".q-tab").forEach((t, k) => t.classList.toggle("active", k === i));
     document.getElementById("q-sql").textContent = b.sql;
     document.getElementById("q-explain").textContent = b.explain;
-    document.getElementById("q-speedup").textContent = b.speedup;
+    animateSpeedup(document.getElementById("q-speedup"), b.speedup);
     document.getElementById("q-pruned").textContent = b.pruned;
     const max = Math.max(b.vdb, b.npy, b.sql3);
     const rows = [
@@ -1073,6 +1289,8 @@ splitWordmark();
 initCursor();
 buildMinimapAndList();
 initThreeGallery();
+initAmbientLattice();
+initTactileFX();
 buildStamps();
 initCapabilities();
 initBenchmarks();

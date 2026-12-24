@@ -191,6 +191,28 @@ body {
 }
 .theme-btn:hover { border-color: var(--accent) !important; }
 
+/* Top 1.5px Cobalt Scroll Progress Hairline */
+.scroll-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px;
+  pointer-events: none; overflow: hidden;
+}
+.scroll-progress span {
+  display: block; width: 100%; height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Scroll-Synchronized 3D Ambient Wireframe Lattice Background */
+#ambient-gl {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none;
+  opacity: 0; transition: opacity 0.65s ease;
+}
+#ambient-gl.visible { opacity: 0.42; }
+[data-theme="light"] #ambient-gl.visible { opacity: 0.28; }
+
 /* ============================================================================
    [ 01 / gallery ] Sticky 3D Museum Rotunda (frantz-lamothe.com)
    ============================================================================ */
@@ -279,10 +301,20 @@ body.list-mode .fl-rg__list { opacity: 1; visibility: visible; pointer-events: a
 .fl-list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
 @media (max-width: 720px) { .fl-list-grid { grid-template-columns: 1fr; } }
 .list-card {
+  position: relative; overflow: hidden;
   border: 1px solid var(--rule); background: var(--paper-2);
   padding: 14px; display: flex; flex-direction: column; gap: 12px;
-  text-align: left; color: var(--ink); transition: border-color 0.25s;
+  text-align: left; color: var(--ink);
+  transform-style: preserve-3d;
+  transition: border-color 0.25s, transform 0.22s ease-out;
+  will-change: transform;
 }
+.list-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(58,92,255,0.14), transparent 65%);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.list-card:hover::after { opacity: 1; }
 .list-card:hover { border-color: var(--accent); }
 .list-card-img { aspect-ratio: 16/10; overflow: hidden; background: var(--paper); display: grid; place-items: center; padding: 6px; }
 .list-card-img img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -321,7 +353,8 @@ body.list-mode .fl-rg__list { opacity: 1; visibility: visible; pointer-events: a
   padding: 11px 16px; border-radius: 2px;
   border: 1px solid var(--rule); background: transparent; color: var(--ink);
   text-decoration: none; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 .cta-btn:hover { border-color: var(--ink); }
 .cta-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -550,7 +583,20 @@ body.list-mode .fl-rg__list { opacity: 1; visibility: visible; pointer-events: a
 .bbar-track { height: 7px; background: var(--rule); width: 100%; overflow: hidden; }
 .bbar-fill { height: 100%; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 
-.live-demo-card { border: 1px solid var(--rule); background: var(--paper); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.live-demo-card {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--rule); background: var(--paper); padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.25s, transform 0.22s ease-out;
+  will-change: transform;
+}
+.live-demo-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(58,92,255,0.16), transparent 65%);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.live-demo-card:hover { border-color: var(--accent); }
+.live-demo-card:hover::after { opacity: 1; }
 .live-demo-top { display: flex; align-items: center; gap: 8px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--online); display: inline-block; flex-shrink: 0; }
 .live-demo-copy { margin: 0; font-size: 13.5px; color: var(--mute); }
