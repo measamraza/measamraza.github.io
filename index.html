@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Measam Raza — Data Systems, Streaming ML &amp; Low-Level Engineering</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">measam<span>.dev</span></a>
+      <div class="nav-links">
+        <a href="#live-demo">Live Demo</a>
+        <a href="#vectordb">OLAP Explorer</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/measamraza" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> Open to Data / ML Engineering Internships &amp; Graduate Research</div>
+      <h1>Muhammad Measam Raza</h1>
+      <p class="subtitle">
+        BS Data Science @ <strong>FAST-NUCES Islamabad</strong>. I build high-performance
+        <strong>database internals</strong>, <strong>streaming ML &amp; ETL pipelines</strong>,
+        and <strong>low-level systems</strong> backed by reproducible benchmarks and automated tests.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" id="hero-demo-btn" href="#live-demo">▶ Try Live ML Demo</a>
+        <a class="btn" href="#vectordb">Explore OLAP Benchmarks</a>
+        <a class="btn" href="https://github.com/measamraza" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        <a class="btn" href="mailto:measamraza280605@gmail.com">Email Me</a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card"><div class="stat-val">43.8×</div><div class="stat-lbl">Faster than SQLite3 on 2M-row OLAP scans</div></div>
+        <div class="stat-card"><div class="stat-val">0.30 → 0.68</div><div class="stat-lbl">PR-AUC recovery under concept drift</div></div>
+        <div class="stat-card"><div class="stat-val">8.77 ms</div><div class="stat-lbl">FastAPI p95 live scoring latency</div></div>
+        <div class="stat-card"><div class="stat-val">34.3 ms</div><div class="stat-lbl">Binary .vcol reload (2M rows)</div></div>
+      </div>
+    </header>
+
+    <section id="live-demo">
+      <div class="sec-head">
+        <div>
+          <h2>Live Interactive Demo — DriftGuard ML</h2>
+          <p class="sec-desc">Stream live transactions, inject concept drift, and trigger shadow-gated model retraining directly in your browser.</p>
+        </div>
+      </div>
+      <div class="live-banner">
+        <div>
+          <span class="domain">Live FastAPI Backend</span>
+          <h3 style="margin:10px 0 8px;font-size:21px">Real-Time Fraud Scoring &amp; Drift Recovery</h3>
+          <p style="color:var(--muted);margin:0 0 16px;font-size:14.5px">
+            Backed by an online sliding-window feature store, quantile PSI + Bonferroni KS-test drift detectors,
+            rolling PR-AUC/F1 monitoring, and SLA-gated champion/challenger promotion.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-primary" id="driftguard-live-link" href="https://github.com/measamraza/driftguard-ml" target="_blank" rel="noopener">Launch Live Dashboard ↗</a>
+            <a class="btn" href="https://github.com/measamraza/driftguard-ml" target="_blank" rel="noopener">Source &amp; Report ↗</a>
+          </div>
+          <p id="coldstart-note" style="color:var(--muted);font-size:12px;margin:10px 0 0">Hosted on Render free tier — first visit after idle may take ~30–50s to wake up.</p>
+        </div>
+        <img src="assets/drift_recovery.png" alt="DriftGuard ML 10,000-event drift recovery chart" />
+      </div>
+    </section>
+
+    <section id="vectordb">
+      <div class="sec-head">
+        <div>
+          <h2>Interactive Explorer — <code>vectordb-olap</code> (C++20)</h2>
+          <p class="sec-desc">Inspect exact SQL queries, physical vectorized <code>EXPLAIN</code> plans, zone-map pruning, and measured latencies on 2,000,000 orders × 50,000 products.</p>
+        </div>
+      </div>
+      <div class="explorer">
+        <div class="q-tabs" id="q-tabs"></div>
+        <div class="explorer-grid">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600">SQL QUERY</div>
+              <pre class="code" id="q-sql"></pre>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600">PHYSICAL VECTORIZED PLAN (EXPLAIN)</div>
+              <pre class="code" id="q-explain" style="color:#a7f3d0"></pre>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;background:#0a0e16;border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+              <strong style="font-size:15px">Measured Latency (Median of 5)</strong>
+              <span class="domain" id="q-speedup" style="color:var(--green);background:rgba(52,211,153,.14)"></span>
+            </div>
+            <div style="font-size:12.5px;color:var(--muted)" id="q-pruned"></div>
+            <div class="metric-bars" id="q-bars"></div>
+            <div style="margin-top:8px">
+              <a style="color:var(--accent);font-size:13px;font-weight:600;text-decoration:none" href="https://github.com/measamraza/vectordb-olap" target="_blank" rel="noopener">View C++20 source &amp; full benchmarks on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <h2>Featured Projects</h2>
+          <p class="sec-desc">All repositories include documentation, reproducible runs, and verified engineering outputs.</p>
+        </div>
+        <div class="filters">
+          <button class="pill-btn active" onclick="filterProjects('all', this)">All (6)</button>
+          <button class="pill-btn" onclick="filterProjects('systems', this)">Systems &amp; DB</button>
+          <button class="pill-btn" onclick="filterProjects('ml', this)">ML &amp; MLOps</button>
+          <button class="pill-btn" onclick="filterProjects('web', this)">Web</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-cat="systems">
+          <div class="card-media"><img src="assets/benchmark_latency.png" alt="vectordb-olap latency benchmark" /></div>
+          <div class="card-body">
+            <div class="card-title"><h3>vectordb-olap</h3><span class="domain">Database Internals</span></div>
+            <p>C++20 vectorized columnar OLAP engine with SQL parser, binary .vcol zone-map storage, open-addressing hash join, and Python bindings. 35/35 C++ tests passing.</p>
+            <div class="tags"><span class="tag">C++20</span><span class="tag">SQL</span><span class="tag">ctypes</span><span class="tag">OLAP</span></div>
+            <div class="card-links"><a href="https://github.com/measamraza/vectordb-olap" target="_blank" rel="noopener">GitHub ↗</a><a href="#vectordb">Explorer ↑</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ml">
+          <div class="card-media"><img src="assets/latency_benchmark.png" alt="driftguard-ml latency histogram" /></div>
+          <div class="card-body">
+            <div class="card-title"><h3>driftguard-ml</h3><span class="domain">Production MLOps</span></div>
+            <p>Real-time streaming fraud scoring with online feature store, PSI/KS/performance drift monitors, FastAPI serving (p95 8.77 ms), and shadow-gated retraining.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">SciPy</span></div>
+            <div class="card-links"><a href="https://github.com/measamraza/driftguard-ml" target="_blank" rel="noopener">GitHub ↗</a><a href="#live-demo">Live Demo ↑</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="systems">
+          <div class="card-media"><img src="assets/star_schema.png" alt="MESHJOIN retail data warehouse star schema" /></div>
+          <div class="card-body">
+            <div class="card-title"><h3>meshjoin-streaming-dw</h3><span class="domain">Streaming ETL</span></div>
+            <p>Multi-threaded custom MESHJOIN stream-to-disk join engine with peak load shedding, recovery, and 20 OLAP analytical queries over 397,884 cleaned transactions.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">MySQL 8.0</span><span class="tag">Star Schema</span><span class="tag">OLAP</span></div>
+            <div class="card-links"><a href="https://github.com/measamraza/meshjoin-streaming-dw" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="systems">
+          <div class="card-media" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;background:linear-gradient(135deg,#0f172a,#172554);align-content:center">
+            <div style="background:rgba(255,255,255,.04);border:1px solid #243044;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:800;color:#38bdf8">60s</div><div style="font-size:11px;color:#94a3b8">Max Sim Lag</div></div>
+            <div style="background:rgba(255,255,255,.04);border:1px solid #243044;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:800;color:#34d399">22.4%</div><div style="font-size:11px;color:#94a3b8">LRU-100 Hit Rate</div></div>
+            <div style="background:rgba(255,255,255,.04);border:1px solid #243044;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:800;color:#fbbf24">0 Gap</div><div style="font-size:11px;color:#94a3b8">DQ Reconciliation</div></div>
+            <div style="background:rgba(255,255,255,.04);border:1px solid #243044;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:800;color:#f87171">99.2%</div><div style="font-size:11px;color:#94a3b8">LD1 Alert Precision</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h3>olist-realtime-bi-warehouse</h3><span class="domain">Real-Time BI</span></div>
+            <p>Hybrid real-time Olist warehouse with DB-level write-protection triggers, bounded 100-seller CACHEJOIN LRU cache, zero-gap DQ reconciliation, and risk alerts.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">MySQL 8.4</span><span class="tag">Jupyter</span><span class="tag">BI</span></div>
+            <div class="card-links"><a href="https://github.com/measamraza/olist-realtime-bi-warehouse" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="systems">
+          <div class="card-media"><img src="assets/gameplay.gif" alt="Turbo Racer x86 gameplay preview" /></div>
+          <div class="card-body">
+            <div class="card-title"><h3>turbo-racer-x86</h3><span class="domain">Systems / ASM</span></div>
+            <p>32-bit x86 MASM Assembly console racing game with 120×30 custom renderer, 5-car 3-lap races across 2 circuits, power-ups, Win32 Beep audio, and high scores.</p>
+            <div class="tags"><span class="tag">x86 ASM</span><span class="tag">MASM</span><span class="tag">Irvine32</span><span class="tag">Win32</span></div>
+            <div class="card-links"><a href="https://github.com/measamraza/turbo-racer-x86" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web">
+          <div class="card-media" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#1e293b);font-size:28px;font-weight:800;letter-spacing:-.02em;color:#38bdf8">WynxSol<span style="color:#e6edf3">.</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>wynxsol</h3><span class="domain">Full-Stack Web</span></div>
+            <p>AI agency &amp; restaurant-AI web platform engineered with React, TypeScript, Vite, interactive Three.js visuals, and smooth Framer Motion transitions.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Three.js</span></div>
+            <div class="card-links"><a href="https://github.com/measamraza/wynxsol" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 Muhammad Measam Raza · Islamabad, Pakistan</div>
+    <div><a href="https://github.com/measamraza" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:measamraza280605@gmail.com">measamraza280605@gmail.com</a></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
